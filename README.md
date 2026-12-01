@@ -1,9 +1,12 @@
+<img width="1920" height="1280" alt="image" src="https://github.com/user-attachments/assets/c4f2623b-db1c-44d6-9926-57666f5ca53a" />
+
+
 # random_claims.py — Random Claims for Technology Novelty (VoidForge + DeepSeek Conjunction)
 
 **Separate from `pazuzu_ontology_bot.py`, `pazuzu_optimization_bot.py`, `chaos_axiom_boy.py`.**
 Same Stage 2.9 rule — **model proposes, checker disposes. PROPOSES ONLY.**
 
-## Conjunction — VoidForge API + DeepSeek API, used TOGETHER (v2.9.1)
+## Conjunction — VoidForge API + DeepSeek API, used TOGETHER (v2.9.2)
 
 | Side | Does | API |
 | --- | --- | --- |
@@ -93,3 +96,32 @@ python3 random_claims.py --coverage
 - Never runs `sysctl`, `swapon`, `swapoff`, `mkswap`, `dd`, `rm -rf`, `sudo`. Never touches swap/system.
 - **Alien ≠ true:** novelty / alienness measure *newness*, not truth. Verification is local consensus only.
 - Reports are proposal lists. Human reviews, benchmarks, then applies manually.
+
+
+## Dynamic Templates + Efficiency + Memory Crystals + Ontology (v2.9.2)
+
+**12 dynamic templates:** conditional, comparative, pareto, constraint_first, hybrid, recursive, observer, tradeoff, scale_jump, failure, cascade, combination. Each claim picks a template + mechanism + efficiency gain + constraint + tradeoff + alien twist. 1 in 3 local claims is efficiency-first.
+
+**Efficiency scoring:** `score_efficiency()` reads claimed savings, gain magnitude (2x / 70% / 10x), Pareto phrasing (same quality, less resource), hard constraints, and tradeoffs. Efficiency is a composite weight (0.18) with a novelty+efficiency bonus.
+
+```bash
+./random_claims.sh generate --template pareto
+./random_claims.sh generate --efficiency
+python3 random_claims.py --generate --template cascade
+```
+
+**Persistence:** atomic saves (temp + replace), `random_claims_backups/<timestamp>/` snapshots, append-only `random_claims_log.jsonl` (human log + structured events), separate files for crystals / template stats / ontology.
+
+**Adaptability:** `adapt()` after every run — pass-rate moves the threshold (0.50-0.75), efficiency weight nudges from passed efficiency, template choice is epsilon-greedy + UCB (explore 25%, exploit best + uncertainty).
+
+**24 memory crystals** (`random_claims_memory_crystals.json`): crystallize / recall / fuse / mutate / score / prune / index / summarize / find gaps / seed / link / rank / decay / refresh / dedupe / export / import / to-claim / lineage / efficiency / novelty / ontology / suggest / snapshot. Every passed claim crystallizes, decays 0.98/run, prunes below utility 0.15, caps at 144.
+
+```bash
+./random_claims.sh crystals
+./random_claims.sh ontology
+./random_claims.sh adapt
+```
+
+**Ontology:** families x forms x templates x resources x twists as nodes + edges, rebuilt every run into `random_claims_ontology.json`, shown in report + `analyze_claim()` as `ontology` nodes/edges.
+
+**Better logging / analysis:** `log_event(event, ...)` writes JSONL + human log. Report adds Template Performance, Efficiency Analysis, Trends, Ontology, Crystal Vault, Crystal Suggestion.
